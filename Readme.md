@@ -170,3 +170,23 @@ out**, enter a student object, then click **Execute**:
 The request needs a working database connection. Use a unique email for each
 student because the email field is unique.
 
+### Separate student CRUD endpoints
+
+Each operation has its own endpoint. The API accepts only the operation shown
+for each URL:
+
+| Operation | Method | URL | Success status |
+| --- | --- | --- | --- |
+| List students | GET | `/api/students/` | 200 |
+| Create a student | POST | `/api/students/create/` | 201 |
+| Get a student by ID | GET | `/api/students/<id>/` | 200 |
+| Replace a student | PUT | `/api/students/<id>/put/` | 200 |
+| Update selected fields | PATCH | `/api/students/<id>/patch/` | 200 |
+| Delete a student | DELETE | `/api/students/<id>/delete/` | 200 |
+
+POST and PUT use the student fields `name`, `email`, `age`, `department`, and
+`phone`. PATCH accepts only the fields to change. The response also includes
+the read-only `id` and `created_at` fields. Successful responses include the
+HTTP status, a success message, and the result in `data`. DELETE returns the
+status and message without `data`.
+
